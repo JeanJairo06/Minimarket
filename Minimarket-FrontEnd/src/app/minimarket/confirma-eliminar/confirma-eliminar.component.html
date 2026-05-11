@@ -1,0 +1,21 @@
+<div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="myModalLabel">Eliminar Registro</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!--Utiliza interpolación para insertar dinámicamente el nombre y el ID del registro que el usuario está a punto de eliminar.-->
+          <p>¿Seguro que quieres eliminar el Registro "{{nombreRegistroEliminar}}" con ID {{idRegistroEliminar}}?</p>
+        </div>
+        <div class="modal-footer">
+          <!--Al producirse el clic, llama al método onAccept() del componente.-->
+          <button type="button" class="btn btn-outline-danger" (click)="onAccept()">Aceptar</button>
+          <!--data-bs-dismiss="modal": indica que el botón está vinculado a la acción de cerrar el modal-->
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        </div>
+      </div>
+    </div>
+</div>
+  

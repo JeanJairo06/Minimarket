@@ -1,0 +1,81 @@
+/* Menú vertical */
+.nav {
+    background-color: #f8f9fa; /* Fondo claro */
+    border-radius: 8px; /* Bordes redondeados */
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    height: 100vh; /* Asegura que el menú ocupe todo el alto de la pantalla */
+    width: 250px; /* Reduce el ancho del contenedor del menú */
+    position: fixed; /* Fija el menú a la izquierda de la pantalla */
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+/* El contenido al lado derecho se ajusta para no estar debajo del menú fijo */
+.col-md-9 {
+    margin-left: 260px; /* Deja espacio para el menú */
+    padding-left: 20px;
+}
+
+/* Título de la página */
+.page-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-transform: uppercase; /* Título en mayúsculas */
+    letter-spacing: 1px;
+}
+
+/* Línea de separación entre título y contenido */
+.divider {
+    border-top: 2px solid #007bff;
+    width: 50%;
+    margin: 0 auto;
+}
+
+/* Enlaces del menú */
+.nav-link {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #333;
+    transition: all 0.3s ease; /* Efecto suave en todos los cambios */
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* Efecto al pasar el ratón */
+.nav-link:hover {
+    background-color: #007bff; /* Fondo azul */
+    color: white; /* Texto blanco */
+    transform: translateX(5px); /* Desplazamiento */
+}
+
+/* Estilo del enlace activo */
+.nav-link.active {
+    background-color: #0056b3; /* Fondo azul más oscuro */
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Sombra ligera */
+}
+
+/* Estilo para el enfoque de los enlaces */
+.nav-link:focus {
+    outline: none;
+    background-color: #0056b3; /* Fondo azul al enfocar */
+}
+
+/* Espaciado entre el menú y el contenido */
+.contenedor {
+    margin-top: 20px;
+}
+
+/* Resaltar el título cuando se está en una página específica */
+.active-link {
+    background-color: #007bff !important;
+    color: white !important;
+    font-weight: bold !important;
+}

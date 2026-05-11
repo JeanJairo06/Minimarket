@@ -1,0 +1,62 @@
+<div *ngIf="categorias" class="container">
+    <form #registrationForm="ngForm" (ngSubmit)="onSubmit()">
+        
+        <!-- Campo Nombre -->
+        <div class="mb-4">
+            <img src="l" alt="">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control form-control-sm" id="nombre" name="nombre" [(ngModel)]="producto.nombre" #nombre="ngModel" required minlength="3">
+            <div *ngIf="nombre.invalid && nombre.touched" class="alert alert-danger" role="alert">
+                <small *ngIf="nombre.errors?.['required']" class="required">Nombre es requerido</small>
+                <small *ngIf="nombre.errors?.['minlength']">El nombre debe tener al menos 3 caracteres.</small>
+            </div>
+        </div>
+
+        <!-- Campo Descripción -->
+        <div class="mb-4">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <input type="text" class="form-control form-control-sm" id="descripcion" [(ngModel)]="producto.descripcion" name="descripcion" #descripcion="ngModel" required minlength="10">
+            <div *ngIf="descripcion.invalid && descripcion.touched" class="alert alert-danger" role="alert">
+                <small *ngIf="descripcion.errors?.['required']" class="required">Descripción es requerida.</small>
+                <small *ngIf="descripcion.errors?.['minlength']">La descripción debe tener al menos 10 caracteres.</small>
+            </div>
+        </div>
+
+        <!-- Campo Precio -->
+        <div class="mb-4">
+            <label for="precio" class="form-label">Precio</label>
+            <input type="number" class="form-control form-control-sm" id="precio" [(ngModel)]="producto.precio" name="precio" #precio="ngModel" required min="0.3">
+            <div *ngIf="precio.invalid && precio.touched" class="alert alert-danger" role="alert">
+                <small *ngIf="precio.errors?.['required']" class="required">Precio es requerido.</small>
+                <small *ngIf="precio.errors?.['min']">El precio debe ser mayor a S/. 0.30.</small>
+            </div>
+        </div>
+
+        <!-- Campo Stock -->
+        <div class="mb-4">
+            <label for="stock" class="form-label">Stock</label>
+            <input type="number" class="form-control form-control-sm" id="stock" [(ngModel)]="producto.stock" name="stock" #stock="ngModel" required min="10">
+            <div *ngIf="stock.invalid && stock.touched" class="alert alert-danger" role="alert">
+                <small *ngIf="stock.errors?.['required']" class="required">Stock es requerido.</small>
+                <small *ngIf="stock.errors?.['min']">El stock debe ser mayor a 10.</small>
+            </div>
+        </div>
+
+        <!-- Campo Categoría -->
+        <div class="mb-4">
+            <label for="categoria" class="form-label">Categoría</label>
+            <select id="categoria" class="form-select form-select-sm" [(ngModel)]="producto.categoria" name="categoria" #categoria="ngModel" required>
+                <option *ngFor="let c of categorias" [ngValue]="c">{{c.nombre}}</option>
+            </select>
+            <div *ngIf="categoria.invalid && categoria.touched" class="alert alert-danger" role="alert">
+                <small *ngIf="categoria.errors?.['required']" class="required">Categoria es requerida.</small>
+            </div>
+        </div>
+
+        <!--Botones -->
+        <div class="d-flex justify-content-center gap-3">
+            <button type="submit" class="btn btn-outline-success" [disabled]="registrationForm.invalid" id="liveToastBtn">Registrar</button>
+            <button type="button" class="btn btn-outline-primary" (click)="onReturn()">Regresar</button>
+        </div>
+    </form>
+</div>

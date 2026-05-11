@@ -1,0 +1,16 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="collapse navbar-collapse justify-content-end">
+        <form class="d-flex align-items-center">
+            <div class="input-icon input-group">
+                <span class="input-group-text bg-light border-end-0">
+                    <i class="bi bi-search text-muted"></i>
+                </span>
+                <!--[(ngModel)]="datoBuscar" : Vinculación bidireccional de datos, lo que significa que cualquier cambio en el campo actualiza la variable datoBuscar en el componente, y viceversa.-->
+                <!--(input)="buscar()": Ejecuta la función 'buscar()' en el componente cada vez que el usuario escribe algo-->
+                <input type="text" class="form-control form-control-lg border-start-0" [(ngModel)]="datoBuscar" name="datoBuscar" placeholder="Buscar registros" (input)="buscar()" aria-label="Buscar registros">
+            </div>
+            <!--Al hacer clic, se activa la función 'limpiar()' del componente-->
+            <button class="btn btn-outline-secondary btn-lg ms-2" type="button" (click)="limpiar()">Limpiar</button>
+        </form>
+    </div>
+</nav>

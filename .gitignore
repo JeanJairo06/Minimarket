@@ -1,0 +1,6 @@
+# Workspace Eclipse / STS
+.metadata/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

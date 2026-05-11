@@ -1,0 +1,23 @@
+<div class="container-fluid">
+  <h2 class="page-title">{{title}}</h2>
+  <hr class="divider">
+  <div class="contenedor">
+    <div class="row">
+      
+      <div class="col-md-3">
+        <nav class="nav flex-column">
+          <!--Menú para redireccionar a las rutas especificadas -->
+          <a [routerLink]="['/producto']" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Productos</a>
+          <a [routerLink]="['/registrarProducto']" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Registrar Producto</a>
+          <a [routerLink]="['/cliente']" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Clientes</a>
+          <a [routerLink]="['/registrarCliente']" class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Registrar Clientes</a>
+        </nav>
+      </div>
+  
+      <div class="col-md-9">
+        <!--Aquí se cargaran los componentes llamdos por las rutas -->
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>
